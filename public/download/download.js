@@ -10,9 +10,9 @@
   const supported = ["en", "ko", "es", "fr", "pt", "de", "ja", "id", "hi", 'bn', 'mr', 'te', 'ta'];
   const copy = {
     ko: {
-      brand:"공카 정보", privacy:"개인정보처리방침", terms:"이용약관", licenses:"라이선스",
+      brand:"공유카메라(Lemera) 정보", privacy:"개인정보처리방침", terms:"이용약관", licenses:"라이선스",
       privacyFull:"개인정보처리방침", termsFull:"이용약관", licensesFull:"오픈소스 라이선스",
-      title: "Lemera 다운로드",
+      title: "공유카메라(Lemera) 다운로드",
       subtitle: "사용 중인 기기에 맞는 스토어를 선택하세요.",
       playCaption: "Android 기기용", appCaption: "iPhone 및 iPad용",
       open: "열기", comingSoon: "출시 예정",

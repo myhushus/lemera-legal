@@ -3,13 +3,13 @@
 
   const copy = {
     ko: {
-      brand: '공카', title: '공카 그룹에 참가하기', privacy: '개인정보처리방침', terms: '이용약관',
-      android: '이 그룹에 참가하려면 공카 앱을 설치해 주세요.',
-      ios: 'iPhone·iPad용 공카는 출시 준비 중이에요.',
-      iosReady: '이 그룹에 참가하려면 공카 앱을 설치해 주세요.',
-      other: '그룹 참가는 iPhone 또는 Android 기기에서 지원해요. Android에서는 Google Play에서 공카를 설치할 수 있어요.',
+      brand: '공유카메라(Lemera)', title: '공유카메라(Lemera) 그룹에 참가하기', privacy: '개인정보처리방침', terms: '이용약관',
+      android: '이 그룹에 참가하려면 공유카메라(Lemera) 앱을 설치해 주세요.',
+      ios: 'iPhone·iPad용 공유카메라(Lemera)는 출시 준비 중이에요.',
+      iosReady: '이 그룹에 참가하려면 공유카메라(Lemera) 앱을 설치해 주세요.',
+      other: '그룹 참가는 iPhone 또는 Android 기기에서 지원해요. Android에서는 Google Play에서 공유카메라(Lemera)를 설치할 수 있어요.',
       soon: '출시 준비 중',
-      note: '설치 후 앱에서 호스트의 QR 코드를 다시 스캔해 주세요. 이미 설치했다면 공카의 스캐너를 열어 주세요.',
+      note: '설치 후 앱에서 호스트의 QR 코드를 다시 스캔해 주세요. 이미 설치했다면 공유카메라(Lemera)의 스캐너를 열어 주세요.',
     },
     en: {
       brand: 'Lemera', title: 'Join a Lemera group', privacy: 'Privacy', terms: 'Terms',

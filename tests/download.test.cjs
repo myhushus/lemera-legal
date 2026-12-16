@@ -61,6 +61,8 @@ test('download Spanish language can be selected manually without changing store 
   assert.equal(nodes['play-store-link'].href,playUrl);
   nodes['download-language'].value='ko';
   nodes['download-language'].onchange();
+  assert.equal(nodes['download-title'].textContent,'공유카메라(Lemera) 다운로드');
+  assert.equal(nodes['download-brand'].textContent,'공유카메라(Lemera) 정보');
   assert.equal(nodes['app-badge'].textContent,'출시 예정');
 });
 

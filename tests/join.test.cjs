@@ -34,7 +34,11 @@ for(const [name,userAgent,maxTouchPoints,platform] of [
   const locale=language.startsWith('ko')?'ko':language.startsWith('es')?'es':language.startsWith('fr')?'fr':'en';
   const soon={ko:'출시 준비 중',en:'Coming Soon',es:'Próximamente',fr:'Bientôt disponible'};
   assert.equal(doc.nodes.soon.textContent,soon[locale]);
-  assert.equal(doc.nodes.brand.textContent,locale==='ko'?'공카':'Lemera');
+  assert.equal(doc.nodes.brand.textContent,locale==='ko'?'공유카메라(Lemera)':'Lemera');
+  if (locale === 'ko') {
+    assert.equal(doc.title, '공유카메라(Lemera) 그룹에 참가하기');
+    assert.equal(doc.nodes['join-title'].textContent, doc.title);
+  }
   assert.equal(doc.documentElement.lang,locale);
   assert.equal(doc.nodes.language.value,locale);
   assert.equal(doc.nodes.play.classes.has('recommended'),platform==='android');
