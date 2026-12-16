@@ -20,7 +20,7 @@ test('Telugu translated policy sections, existing version dates and fact markers
     assert.equal((te.match(/<h2>[0-9]+\./g)||[]).length,15);
     const facts=s=>[...s.matchAll(/data-policy-fact="([^"]+)"/g)].map(m=>m[1]).sort();
     assert.deepEqual(facts(te),facts(en));
-    assert.match(te,/27 అక్టోబర్ 2026/);assert.match(te,/మనక్యామ్/);
+    assert.match(te,/27 అక్టోబర్ 2026/);assert.match(te,/data-service-name-note lang="te"><p>Lemera అనేది Meroviq అందించే యాప్/);
     assert.match(te,/Google ML Kit ఉన్న పాత Android వెర్షన్‌లలో/);
     assert.match(te,/Android సభ్యులు iPhone హోస్ట్ గ్రూప్‌లో చేరలేరు/);
   }
@@ -50,7 +50,7 @@ for(const locale of locales)test(`Telugu ${locale}: directory routes and explici
 for(const locale of locales)test(`Telugu ${locale}: Home brand, legal links and switching back`,()=>{
   const document=doc(); const context={document,navigator:{language:locale},location:{search:''},URLSearchParams};
   scripts(read('index.html')).forEach(s=>vm.runInNewContext(s,context));
-  assert.equal(document.documentElement.lang,'te');assert.match(document.nodes['service-name-text'].textContent,/మనక్యామ్/);
+  assert.equal(document.documentElement.lang,'te');assert.match(document.nodes['service-name-text'].textContent,/^Lemera అనేది Meroviq అందించే యాప్/);
   assert.equal(document.nodes.privacy.href,'/privacy/te/v1.4/te.html');
   assert.equal(document.nodes['nav-terms'].href,'/terms/te/v1.2/');
   assert.equal(document.nodes['nav-home'].href,'/?lang=te');
@@ -65,13 +65,13 @@ for(const locale of locales)for(const userAgent of ['Android','iPhone','Macintos
   const navigator={language:locale,userAgent,platform:'MacIntel',maxTouchPoints:0};
   const config={googlePlayUrl:'https://play.google.com/store/apps/details?id=com.meroviq.lemera',appStoreUrl:''};
   const join=require('../public/join/join.js'); const j=doc();join.mount(j,navigator,config,join);
-  assert.equal(j.documentElement.lang,'te');assert.equal(j.nodes.brand.textContent,'మనక్యామ్');
+  assert.equal(j.documentElement.lang,'te');assert.equal(j.nodes.brand.textContent,'Lemera');
   assert.equal(j.nodes.play.href,config.googlePlayUrl);assert.equal(j.nodes.apple.href,undefined);
   assert.equal(j.nodes.privacy.href,'/privacy/te/v1.4/');
   assert.equal(j.nodes.brand.href,'/?lang=te');
   assert.equal(j.nodes.language.attrs['aria-label'],'భాష');
   const document=doc();vm.runInNewContext(read('download/download.js'),{document,navigator,window:{LEMERA_DOWNLOAD_CONFIG:config}});
-  assert.equal(document.documentElement.lang,'te');assert.equal(document.nodes['download-title'].textContent,'మనక్యామ్ డౌన్‌లోడ్ చేయండి');
+  assert.equal(document.documentElement.lang,'te');assert.equal(document.nodes['download-title'].textContent,'Lemera డౌన్‌లోడ్ చేయండి');
   assert.equal(document.nodes['play-store-link'].href,config.googlePlayUrl);
   assert.equal(document.nodes['app-badge'].textContent,'త్వరలో వస్తుంది');
   assert.equal(document.nodes['download-foot-privacy'].href,'/privacy/te/v1.4/');
