@@ -20,7 +20,7 @@ test('Bengali translated policy sections, existing version dates and fact marker
     assert.equal((bn.match(/<h2>[০-৯]+\./g)||[]).length,15);
     const facts=s=>[...s.matchAll(/data-policy-fact="([^"]+)"/g)].map(m=>m[1]).sort();
     assert.deepEqual(facts(bn),facts(en));
-    assert.match(bn,/২৭ অক্টোবর ২০২৬/);assert.match(bn,/সবক্যাম/);
+    assert.match(bn,/২৭ অক্টোবর ২০২৬/);assert.match(bn,/<aside class="notice" data-service-name-note lang="bn"><p>Lemera/);
     assert.match(bn,/Google ML Kit-সহ আগের Android সংস্করণে/);
     assert.match(bn,/Android সদস্যরা iPhone হোস্টের গ্রুপে যোগ দিতে পারেন না/);
   }
@@ -50,7 +50,7 @@ for(const locale of locales)test(`Bengali ${locale}: directory routes and explic
 for(const locale of locales)test(`Bengali ${locale}: Home brand, legal links and switching back`,()=>{
   const document=doc(); const context={document,navigator:{language:locale},location:{search:''},URLSearchParams};
   scripts(read('index.html')).forEach(s=>vm.runInNewContext(s,context));
-  assert.equal(document.documentElement.lang,'bn');assert.match(document.nodes['service-name-text'].textContent,/সবক্যাম/);
+  assert.equal(document.documentElement.lang,'bn');assert.match(document.nodes['service-name-text'].textContent,/^Lemera হলো Meroviq/);
   assert.equal(document.nodes.privacy.href,'/privacy/bn/v1.4/bn.html');
   assert.equal(document.nodes['nav-terms'].href,'/terms/bn/v1.2/');
   assert.equal(document.nodes['nav-home'].href,'/?lang=bn');
@@ -65,13 +65,13 @@ for(const locale of locales)for(const userAgent of ['Android','iPhone','Macintos
   const navigator={language:locale,userAgent,platform:'MacIntel',maxTouchPoints:0};
   const config={googlePlayUrl:'https://play.google.com/store/apps/details?id=com.meroviq.lemera',appStoreUrl:''};
   const join=require('../public/join/join.js'); const j=doc();join.mount(j,navigator,config,join);
-  assert.equal(j.documentElement.lang,'bn');assert.equal(j.nodes.brand.textContent,'সবক্যাম');
+  assert.equal(j.documentElement.lang,'bn');assert.equal(j.nodes.brand.textContent,'Lemera');
   assert.equal(j.nodes.play.href,config.googlePlayUrl);assert.equal(j.nodes.apple.href,undefined);
   assert.equal(j.nodes.privacy.href,'/privacy/bn/v1.4/');
   assert.equal(j.nodes.brand.href,'/?lang=bn');
   assert.equal(j.nodes.language.attrs['aria-label'],'ভাষা');
   const document=doc();vm.runInNewContext(read('download/download.js'),{document,navigator,window:{LEMERA_DOWNLOAD_CONFIG:config}});
-  assert.equal(document.documentElement.lang,'bn');assert.equal(document.nodes['download-title'].textContent,'সবক্যাম ডাউনলোড করুন');
+  assert.equal(document.documentElement.lang,'bn');assert.equal(document.nodes['download-title'].textContent,'Lemera ডাউনলোড করুন');
   assert.equal(document.nodes['play-store-link'].href,config.googlePlayUrl);
   assert.equal(document.nodes['app-badge'].textContent,'শীঘ্রই আসছে');
   assert.equal(document.nodes['download-foot-privacy'].href,'/privacy/bn/v1.4/');
