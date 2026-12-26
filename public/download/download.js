@@ -7,8 +7,9 @@
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
     (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
-  const supported = ["en", "ko", "es", "fr", "pt", "de", "ja", "id", "hi", 'bn', 'mr', 'te', 'ta'];
+  const supported = ["en", "ko", "es", "fr", "pt", "de", "ja", "id", "hi", 'bn', 'mr', 'te', 'ta', 'tr'];
   const copy = {
+    tr: {"brand": "Lemera Hukuki Bilgiler", "privacy": "Gizlilik", "terms": "Koşullar", "licenses": "Lisanslar", "privacyFull": "Gizlilik Politikası", "termsFull": "Kullanım Koşulları", "licensesFull": "Açık Kaynak Lisansları", "title": "Lemera’yı indirin", "subtitle": "Cihazınıza uygun mağazayı seçin.", "playCaption": "Android cihazlar için", "appCaption": "iPhone ve iPad için", "open": "Aç", "comingSoon": "Yakında", "androidNote": "Android kullanıyorsunuz. Lemera’yı Google Play’den indirin.", "iosNote": "iPhone veya iPad kullanıyorsunuz. App Store sürümü yakında kullanıma sunulacak.", "iosReadyNote": "iPhone veya iPad kullanıyorsunuz. Lemera’yı App Store’dan indirin.", "otherNote": "Cihazınıza uygun mağazayı seçin."},
     ko: {
       brand:"공유카메라(Lemera) 정보", privacy:"개인정보처리방침", terms:"이용약관", licenses:"라이선스",
       privacyFull:"개인정보처리방침", termsFull:"이용약관", licensesFull:"오픈소스 라이선스",
@@ -97,9 +98,9 @@
     for (const [id,label] of Object.entries(labels)) document.getElementById(id).textContent = label;
     for (const [id,route] of Object.entries({'download-privacy':'privacy','download-terms':'terms','download-licenses':'licenses','download-foot-privacy':'privacy','download-foot-terms':'terms','download-foot-licenses':'licenses'})) {
       const french = {privacy:'/privacy/fr/v1.4/',terms:'/terms/fr/v1.2/',licenses:'/licenses/fr/'};
-      document.getElementById(id).href = selected === 'ja' ? {privacy:'/privacy/ja/v1.4/',terms:'/terms/ja/v1.2/',licenses:'/licenses/ja/'}[route] : selected === 'mr' ? {privacy:'/privacy/mr/v1.4/',terms:'/terms/mr/v1.2/',licenses:'/licenses/mr/'}[route] : selected === 'te' ? {privacy:'/privacy/te/v1.4/',terms:'/terms/te/v1.2/',licenses:'/licenses/te/'}[route] : selected === 'ta' ? {privacy:'/privacy/ta/v1.4/',terms:'/terms/ta/v1.2/',licenses:'/licenses/ta/'}[route] : selected === 'bn' ? {privacy:'/privacy/bn/v1.4/',terms:'/terms/bn/v1.2/',licenses:'/licenses/bn/'}[route] : selected === 'hi' ? {privacy:'/privacy/hi/v1.4/',terms:'/terms/hi/v1.2/',licenses:'/licenses/hi/'}[route] : selected === 'id' ? {privacy:'/privacy/id/v1.4/',terms:'/terms/id/v1.2/',licenses:'/licenses/id/'}[route] : selected === 'de' ? {privacy:'/privacy/de/v1.4/',terms:'/terms/de/v1.2/',licenses:'/licenses/de/'}[route] : selected === 'pt' ? {privacy:'/privacy/pt/v1.4/',terms:'/terms/pt/v1.2/',licenses:'/licenses/pt/'}[route] : selected === 'fr' ? french[route] : '/'+route+'/';
+      document.getElementById(id).href = selected === 'tr' ? {privacy:'/privacy/tr/v1.4/',terms:'/terms/tr/v1.2/',licenses:'/licenses/tr/'}[route] : selected === 'ja' ? {privacy:'/privacy/ja/v1.4/',terms:'/terms/ja/v1.2/',licenses:'/licenses/ja/'}[route] : selected === 'mr' ? {privacy:'/privacy/mr/v1.4/',terms:'/terms/mr/v1.2/',licenses:'/licenses/mr/'}[route] : selected === 'te' ? {privacy:'/privacy/te/v1.4/',terms:'/terms/te/v1.2/',licenses:'/licenses/te/'}[route] : selected === 'ta' ? {privacy:'/privacy/ta/v1.4/',terms:'/terms/ta/v1.2/',licenses:'/licenses/ta/'}[route] : selected === 'bn' ? {privacy:'/privacy/bn/v1.4/',terms:'/terms/bn/v1.2/',licenses:'/licenses/bn/'}[route] : selected === 'hi' ? {privacy:'/privacy/hi/v1.4/',terms:'/terms/hi/v1.2/',licenses:'/licenses/hi/'}[route] : selected === 'id' ? {privacy:'/privacy/id/v1.4/',terms:'/terms/id/v1.2/',licenses:'/licenses/id/'}[route] : selected === 'de' ? {privacy:'/privacy/de/v1.4/',terms:'/terms/de/v1.2/',licenses:'/licenses/de/'}[route] : selected === 'pt' ? {privacy:'/privacy/pt/v1.4/',terms:'/terms/pt/v1.2/',licenses:'/licenses/pt/'}[route] : selected === 'fr' ? french[route] : '/'+route+'/';
     }
-    document.querySelector?.('.store-list')?.setAttribute('aria-label', selected === 'ja' ? 'ダウンロード方法' : selected === 'mr' ? 'डाउनलोड पर्याय' : selected === 'te' ? 'డౌన్‌లోడ్ ఎంపికలు' : selected === 'ta' ? 'பதிவிறக்க விருப்பங்கள்' : selected === 'bn' ? 'ডাউনলোডের বিকল্প' : selected === 'hi' ? 'डाउनलोड विकल्प' : selected === 'id' ? 'Pilihan unduhan' : selected === 'de' ? 'Downloadoptionen' : selected === 'pt' ? 'Opções de instalação' : selected === 'fr' ? 'Options de téléchargement' : 'Download options');
+    document.querySelector?.('.store-list')?.setAttribute('aria-label', selected === 'tr' ? 'İndirme seçenekleri' : selected === 'ja' ? 'ダウンロード方法' : selected === 'mr' ? 'डाउनलोड पर्याय' : selected === 'te' ? 'డౌన్‌లోడ్ ఎంపికలు' : selected === 'ta' ? 'பதிவிறக்க விருப்பங்கள்' : selected === 'bn' ? 'ডাউনলোডের বিকল্প' : selected === 'hi' ? 'डाउनलोड विकल्प' : selected === 'id' ? 'Pilihan unduhan' : selected === 'de' ? 'Downloadoptionen' : selected === 'pt' ? 'Opções de instalação' : selected === 'fr' ? 'Options de téléchargement' : 'Download options');
     title.textContent = text.title;
     subtitle.textContent = text.subtitle;
     playCaption.textContent = text.playCaption;
@@ -110,8 +111,8 @@
       isIOS ? (config.appStoreUrl ? text.iosReadyNote : text.iosNote) :
       text.otherNote;
     language.value = selected;
-    language.setAttribute?.('aria-label', selected === 'mr' ? 'भाषा' : selected === 'te' ? 'భాష' : selected === 'ta' ? 'மொழி' : selected === 'bn' ? 'ভাষা' : 'Language / 언어 / Idioma / Langue');
-    document.getElementById('download-brand').href = selected === 'mr' ? '/?lang=mr' : selected === 'te' ? '/?lang=te' : selected === 'ta' ? '/?lang=ta' : selected === 'bn' ? '/?lang=bn' : '/';
+    language.setAttribute?.('aria-label', selected === 'tr' ? 'Dil' : selected === 'mr' ? 'भाषा' : selected === 'te' ? 'భాష' : selected === 'ta' ? 'மொழி' : selected === 'bn' ? 'ভাষা' : 'Language / 언어 / Idioma / Langue');
+    document.getElementById('download-brand').href = selected === 'tr' ? '/?lang=tr' : selected === 'mr' ? '/?lang=mr' : selected === 'te' ? '/?lang=te' : selected === 'ta' ? '/?lang=ta' : selected === 'bn' ? '/?lang=bn' : '/';
   }
   language.onchange = function () { render(language.value); };
   render(nav.language);
