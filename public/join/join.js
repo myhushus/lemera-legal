@@ -2,6 +2,7 @@
   'use strict';
 
   const copy = {
+    vi: {"brand": "Lemera", "title": "Tham gia nhóm Lemera", "privacy": "Quyền riêng tư", "terms": "Điều khoản", "android": "Cài đặt Lemera để tham gia nhóm này.", "ios": "Lemera dành cho iPhone và iPad sẽ sớm ra mắt.", "iosReady": "Cài đặt Lemera để tham gia nhóm này.", "other": "Bạn có thể tham gia nhóm trên iPhone hoặc thiết bị Android. Lemera dành cho Android có trên Google Play.", "soon": "Sắp ra mắt", "note": "Sau khi cài đặt, hãy dùng ứng dụng để quét lại mã QR của Chủ nhóm. Nếu đã cài đặt Lemera, hãy mở trình quét trong ứng dụng."},
     tr: {"brand": "Lemera", "title": "Lemera grubuna katılın", "privacy": "Gizlilik", "terms": "Koşullar", "android": "Bu gruba katılmak için Lemera’yı yükleyin.", "ios": "iPhone ve iPad için Lemera yakında kullanıma sunulacak.", "iosReady": "Bu gruba katılmak için Lemera’yı yükleyin.", "other": "Gruplara iPhone veya Android cihazdan katılabilirsiniz. Android için Lemera’yı Google Play’den yükleyebilirsiniz.", "soon": "Yakında", "note": "Yükledikten sonra uygulamada grup sahibinin QR kodunu yeniden tarayın. Lemera zaten yüklüyse uygulamanın QR tarayıcısını açın."},
     ko: {
       brand: '공유카메라(Lemera)', title: '공유카메라(Lemera) 그룹에 참가하기', privacy: '개인정보처리방침', terms: '이용약관',
@@ -41,7 +42,7 @@
       note: 'Después de instalar la aplicación, vuelve a escanear el código QR del anfitrión desde Lemera. Si ya la tienes instalada, abre su escáner.',
     },
   };
-  const supported = ['en', 'ko', 'es', 'fr', 'pt', 'de', 'ja', 'id', 'hi', 'bn', 'mr', 'te', 'ta', 'tr'];
+  const supported = ['en', 'ko', 'es', 'fr', 'pt', 'de', 'ja', 'id', 'hi', 'bn', 'mr', 'te', 'ta', 'tr', 'vi'];
 
   function resolveLocale(language) {
     const code = String(language || 'en').toLowerCase().split(/[-_]/)[0];
@@ -71,8 +72,8 @@
     doc.documentElement.lang = selected;
     doc.title = text.title;
     for (const id of ['brand', 'privacy', 'terms']) doc.getElementById(id).textContent = text[id];
-    doc.getElementById('privacy').href = selected === 'tr' ? '/privacy/tr/v1.4/' : selected === 'ja' ? '/privacy/ja/v1.4/' : selected === 'mr' ? '/privacy/mr/v1.4/' : selected === 'te' ? '/privacy/te/v1.4/' : selected === 'ta' ? '/privacy/ta/v1.4/' : selected === 'bn' ? '/privacy/bn/v1.4/' : selected === 'hi' ? '/privacy/hi/v1.4/' : selected === 'id' ? '/privacy/id/v1.4/' : selected === 'de' ? '/privacy/de/v1.4/' : selected === 'pt' ? '/privacy/pt/v1.4/' : selected === 'fr' ? '/privacy/fr/v1.4/' : '/privacy/';
-    doc.getElementById('terms').href = selected === 'tr' ? '/terms/tr/v1.2/' : selected === 'ja' ? '/terms/ja/v1.2/' : selected === 'mr' ? '/terms/mr/v1.2/' : selected === 'te' ? '/terms/te/v1.2/' : selected === 'ta' ? '/terms/ta/v1.2/' : selected === 'bn' ? '/terms/bn/v1.2/' : selected === 'hi' ? '/terms/hi/v1.2/' : selected === 'id' ? '/terms/id/v1.2/' : selected === 'de' ? '/terms/de/v1.2/' : selected === 'pt' ? '/terms/pt/v1.2/' : selected === 'fr' ? '/terms/fr/v1.2/' : '/terms/';
+    doc.getElementById('privacy').href = selected === 'vi' ? '/privacy/vi/v1.4/' : selected === 'tr' ? '/privacy/tr/v1.4/' : selected === 'ja' ? '/privacy/ja/v1.4/' : selected === 'mr' ? '/privacy/mr/v1.4/' : selected === 'te' ? '/privacy/te/v1.4/' : selected === 'ta' ? '/privacy/ta/v1.4/' : selected === 'bn' ? '/privacy/bn/v1.4/' : selected === 'hi' ? '/privacy/hi/v1.4/' : selected === 'id' ? '/privacy/id/v1.4/' : selected === 'de' ? '/privacy/de/v1.4/' : selected === 'pt' ? '/privacy/pt/v1.4/' : selected === 'fr' ? '/privacy/fr/v1.4/' : '/privacy/';
+    doc.getElementById('terms').href = selected === 'vi' ? '/terms/vi/v1.2/' : selected === 'tr' ? '/terms/tr/v1.2/' : selected === 'ja' ? '/terms/ja/v1.2/' : selected === 'mr' ? '/terms/mr/v1.2/' : selected === 'te' ? '/terms/te/v1.2/' : selected === 'ta' ? '/terms/ta/v1.2/' : selected === 'bn' ? '/terms/bn/v1.2/' : selected === 'hi' ? '/terms/hi/v1.2/' : selected === 'id' ? '/terms/id/v1.2/' : selected === 'de' ? '/terms/de/v1.2/' : selected === 'pt' ? '/terms/pt/v1.2/' : selected === 'fr' ? '/terms/fr/v1.2/' : '/terms/';
     doc.getElementById('join-title').textContent = text.title;
     doc.getElementById('join-lead').textContent = text[device === 'ios' && appleUrl ? 'iosReady' : device];
     doc.getElementById('join-note').textContent = text.note;
@@ -92,8 +93,8 @@
     }
     const language = doc.getElementById('language');
     language.value = selected;
-    language.setAttribute?.('aria-label', selected === 'tr' ? 'Dil' : selected === 'mr' ? 'भाषा' : selected === 'te' ? 'భాష' : selected === 'ta' ? 'மொழி' : selected === 'bn' ? 'ভাষা' : 'Language / 언어 / Idioma / Langue');
-    doc.getElementById('brand').href = selected === 'tr' ? '/?lang=tr' : selected === 'mr' ? '/?lang=mr' : selected === 'te' ? '/?lang=te' : selected === 'ta' ? '/?lang=ta' : selected === 'bn' ? '/?lang=bn' : '/';
+    language.setAttribute?.('aria-label', selected === 'vi' ? 'Ngôn ngữ' : selected === 'tr' ? 'Dil' : selected === 'mr' ? 'भाषा' : selected === 'te' ? 'భాష' : selected === 'ta' ? 'மொழி' : selected === 'bn' ? 'ভাষা' : 'Language / 언어 / Idioma / Langue');
+    doc.getElementById('brand').href = selected === 'vi' ? '/?lang=vi' : selected === 'tr' ? '/?lang=tr' : selected === 'mr' ? '/?lang=mr' : selected === 'te' ? '/?lang=te' : selected === 'ta' ? '/?lang=ta' : selected === 'bn' ? '/?lang=bn' : '/';
     language.onchange = () => mount(doc, nav, config, helpers, language.value);
     // No fragment access, persistence, analytics, automatic navigation or
     // deferred-install promise. Only the app decodes group credentials.
